@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>R.Z.A - Book a visit to us! </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body class="register-page">
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="bookings">Bookings</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="register">Register</a></li>
+            <li><a href="login">Login</a></li>
+        </ul>
+    </nav>
+    <div class="register-container">
+        <h1 class="title">Bookings Form</h1>
+
+      
+
+        <form method="POST" action="/bookings">
+            <label>Booking Email:</label>
+            <input type="text" name="email" required>
+
+            <label>Booking Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Party Size:</label>
+            <input type="number" name="size" required>
+
+            <label>Booking Date:</label>
+            <input type="date" name="date" required>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+    
+            {% if success %}
+            <p class="success">{{ success }}</p>
+            {% endif %}
+            
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+
+</body>
+<footer>
+    <p>Developed for t level digital coursework.</p>
+</footer>
+</html>

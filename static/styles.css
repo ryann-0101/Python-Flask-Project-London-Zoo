@@ -1,0 +1,282 @@
+/* Navigation Styles */
+nav {
+    background-color: #075300 ;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    top: 0%;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: rgb(3, 128, 26);
+}
+
+
+
+
+/* =========================================== */
+/* REGISTER PAGE STYLES
+/* =========================================== */
+
+
+/* The wrapper that centers everything vertically + horizontally */
+.login-container {
+    display: flex;
+    flex-direction: column;  /* stack items vertically */
+    align-items: center;     /* center them horizontally */
+}
+
+/* Center title */
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Form styling */
+form {
+    background: #eeecec;;
+    padding: 25px 35px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 320px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: rgb(0, 0, 0);
+    background-color: #ffffff;
+}
+
+input[type="submit"] {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background: #45a049;
+}
+
+.error {
+    color: red;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.success {
+    color: green;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* =========================================== */
+/* HOME PAGE STYLES
+/* =========================================== */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body.content-page {
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Header Styles */
+header {
+    background-image: url("/static/banner.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: #000000;
+    padding: 2rem 1rem;
+    text-align: center;
+    position: relative;
+    width: 100%;
+    height: 700px;
+}
+
+
+
+/* Main Heading */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Section Styles - FIXED FOR FULL WIDTH */
+.section-container {
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Full-width sections */
+.full-width-section {
+    width: 100%;
+    padding: 2rem 0;
+}
+
+/* Alternate section backgrounds for visual interest */
+.full-width-section:nth-child(odd) {
+    background-color: white;
+}
+
+.full-width-section:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Heading Styles */
+h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    border-bottom: 3px solid #4a6491;
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+/* Paragraph Styles */
+p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    max-width: 800px;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #075300;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    .section-container {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    nav ul li a {
+        padding: 0.5rem;
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* For register page specifically */
+body.register-page {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;  /* Changed from flex to column */
+}
+
+
+
+/* Center just the form, not the whole page */
+body.register-page .register-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;  /* Takes remaining space */
+
+}
+
+/* Optional: Make nav on register page match home page */
+body.register-page nav {
+  
+    padding: 1rem;
+    margin-bottom: 0;  /* Remove margin since we're using flex-grow */
+    top:0%;
+}
+
+

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>R.Z.A - Login </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body class="register-page">
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="bookings">Bookings</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="register">Register</a></li>
+            <li><a href="login">Login</a></li>
+        </ul>
+    </nav>
+    <div class="register-container">
+        <h1 class="title">Login Form</h1>
+
+      
+
+        <form method="POST" action="/login">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+
+            <label>Email:</label>
+            <input type="text" name="email" required>
+
+            <label>Password:</label>
+            <input type="text" name="password" required>
+
+
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+    
+            {% if success %}
+            <p class="success">{{ success }}</p>
+            {% endif %}
+            
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+    <footer>
+        <p>Developed for t level digital coursework.</p>
+    </footer>
+</body>
+</html>

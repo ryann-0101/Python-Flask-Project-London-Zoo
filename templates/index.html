@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>R.Z.A Adventures</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="content-page">
+    <!-- Navigation inside body -->
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="bookings">Bookings</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="register">Register</a></li>
+            <li><a href="login">{% if success %}Logged In!{% else %}Log In{% endif %}</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header Section-->
+    <header>
+        <h1>Welcome to R.Z.A Adventures!</h1>
+        
+
+
+    </header>
+
+    <!-- Introduction Section-->
+    <section>
+        <h2>Join the adventure!</h2>
+        <p>Its only just beggining.....</p>
+    </section>
+    
+    <!-- Content Section-->
+    <section>
+        <h3>Upcoming events and gallery!</h3>
+        <div id ="gallery">
+            <image></image>
+            <image></image>
+            <image></image>
+            <image></image>
+        </div>
+        <div id = "calender"></div>
+    </section>
+
+    <!-- Quick Actions Section-->
+    <section>
+        <h4>Quick Links</h4>
+        <ul id = "LinkBar">
+            <li><a href="bookings">Book Adventures</a></li>
+            <li><a href="register">Register</a></li>
+            <li><a href="login">Login</a></li>
+
+        </ul>
+    </section>
+
+    <footer>
+        <p>Developed for t level digital coursework.</p>
+    </footer>
+</body>
+</html>
