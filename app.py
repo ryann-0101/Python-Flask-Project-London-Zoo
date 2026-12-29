@@ -1,17 +1,13 @@
 #module imports 
 from flask import Flask, request, render_template, session, redirect
 import sqlite3
-import hashlib
 import calendar
 from datetime import date, datetime
 from flask import flash
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.secret_key = 'secret'
-
-#PWORD HASHING FUNCTION
-def hash_password(password):
-    return hashlib.sha256(password.encode()).hexdigest()
 
 #Home Page
 @app.route('/')
@@ -29,7 +25,6 @@ def register():
         username = request.form['username']
         plain_password = request.form['pword']
         confirm_password = request.form['pword2']
-        password = hash_password(plain_password)
 
 
     #REGISTRATION VALIDATION CHECKS
@@ -47,7 +42,10 @@ def register():
 
         if plain_password != confirm_password:
             return render_template('register.html', error="Passwords do not match.")
-        
+
+        #PASSWORD HASHING - salted and slow, safe to store
+        password = generate_password_hash(plain_password)
+
     #databaase cocnnection
         connection_obj = sqlite3.connect('Databases/primary.db')
         cursor = connection_obj.cursor() 
@@ -83,22 +81,22 @@ def login():
         #get details from html form
         email = request.form['email']
         plain_password = request.form['pword']
-        password = hash_password(plain_password)
 
         #open db connection
         connection_obj = sqlite3.connect('Databases/primary.db')
         cursor = connection_obj.cursor() 
 
+        #look the user up by email only, then check the password hash
         cursor.execute(
-            "SELECT * FROM USERS WHERE EMAIL = ? AND PWORD = ?", #select users with matching details in database
-            (email, password)
+            "SELECT PWORD FROM USERS WHERE EMAIL = ?",
+            (email,)
         )
 
-        user = cursor.fetchone()
+        row = cursor.fetchone()
 
         connection_obj.close()
 
-        if user:
+        if row and check_password_hash(row[0], plain_password):
             session['email'] = email #creates a session on login
             return redirect('/dashboard') #if login valid redirect home
 
