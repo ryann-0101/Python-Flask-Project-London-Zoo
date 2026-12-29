@@ -1,0 +1,80 @@
+#welcome-message {
+    width: 90%;
+    margin: 2% auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+#dashboard-container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 20px;
+
+    width: 90%;
+    margin: 2% auto;
+    box-sizing: border-box;
+}
+
+/* Long bookings section */
+#bookings-container {
+    flex: 2;
+    min-width: 0;
+
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0;
+
+    text-align: center;
+}
+
+/* Short quick links section */
+#quick-links {
+    flex: 1;
+    min-width: 0;
+
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0;
+
+    text-align: center;
+}
+
+/* Booking entries */
+.booking {
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 10px 0;
+    text-align: left;
+}
+
+/* Quick links buttons */
+#quick-links button {
+    display: block;
+    width: 90%;
+    padding: 10px;
+    margin: 10px auto;
+
+    background-color: #047267;
+    color: white;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    #dashboard-container {
+        flex-direction: column;
+    }
+
+    #bookings-container,
+    #quick-links {
+        flex: none;
+        width: 100%;
+    }
+}

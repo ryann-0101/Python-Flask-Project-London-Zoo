@@ -1,61 +1,179 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>R.Z.A Adventures</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body class="content-page">
-    <!-- Navigation inside body -->
-    <nav>
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="bookings">Bookings</a></li>
-            <li><a href="#">Gallery</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="register">Register</a></li>
-            <li><a href="login">{% if success %}Logged In!{% else %}Log In{% endif %}</a></li>
-        </ul>
-    </nav>
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <title>Riget Zoo Adventure</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='index-styles.css') }}">
 
-    <!-- Header Section-->
-    <header>
-        <h1>Welcome to R.Z.A Adventures!</h1>
+
+    </head>
+
+    <body>
+        <header>
+            <nav class="top-navbar"> 
+                    <p id="name">Riget Zoo Adventure</p>
+                    <a href="/login">Login</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/education">Education</a>
+                    <a href="#our-services">About Us</a>
+                    <a href="/bookings">Book Tickets</a>
+                    <a href="/"  class="active">Home</a> 
+            </nav>
+
+            
+
+        </header>
+
+        <main> 
+
+            <div class="hero">
+                <h1 id="hero-header">Welcome to Riglet Zoo Adventures</h1>
+                <br id="spacer">
+
+            </div>
+
+                        
+            <div id="book-container">
+                <img src="{{ url_for('static', filename='hero.jpg') }}"
+                    width="200" height="200">
+
+                <div id="book-content">
+                    <h1>Get closer to nature at R.Z.A</h1>
+                    
+                    <div id="book-cta">
+                        <p>Best value tickets always online, and unlike many commercial visitor attractions, always the best price upfront with tons of attractions to keep you busy.</p>
+                        <br>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="our-services">
+                <hr>
+                <h1>Our services</h1>
+
+                <div id="services-container">
+
+                    <div class="services">
+                        <img src="{{ url_for('static', filename='hero.jpg') }}" width="150" height="150">
+                        <div class="services-content">
+                            <h3>Accommodation</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,sed doeiusmod tempor.</p>
+                            <a href=""><button>Check Avalibility</button></a>
+                        </div>
+                    </div>
+
+                    <div class="services">
+                        <img src="{{ url_for('static', filename='hero.jpg') }}" width="150" height="150">
+                        <div class="services-content">
+                            <h3>Education</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipicing elit,sed doeiusmod tempor.</p>
+                            <a href=""><button>Educational Rescources</button></a>
+                        </div>
+                    </div>
+
+                    <div class="services">
+                        <img src="{{ url_for('static', filename='hero.jpg') }}" width="150" height="150">
+                        <div class="services-content">
+                            <h3>Adventure</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,sed doeiusmod tempor.</p>
+                            <a href=""><button>Check Avalibility</button></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="events-reviews-container">
+
+                <div id="events">
+                    <h1>Upcoming Events</h1>
+
+                    <div id="events-container">
+
+                        <div class="event">
+                            <img src="{{ url_for('static', filename='hero.jpg') }}" width="150" height="150">
+                            <div class="event-content">
+                                <h3>[]]</h3>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,sed doeiusmod tempor.</p>
+                                <a href=""><button>More Info</button></a>
+                            </div>
+                        </div>
+
+                        <div class="event">
+                            <img src="{{ url_for('static', filename='hero.jpg') }}" width="150" height="150">
+                            <div class="event-content">
+                                <h3>[]</h3>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipicing elit,sed doeiusmod tempor.</p>
+                                <a href=""><button>More Info</button></a>
+                            </div>
+                        </div>
+
+                        
+                    </div>
+                </div>
+
+                <div id="reviews">
+                    <h1>What others say.....</h1>
+
+                    <div id="reviews-container">
+
+                        <div class="review">
+                           
+                            <div class="review-content">
+                                <h3>★★☆☆☆</h3>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,sed doeiusmod tempor.</p>
+                                
+                            </div>
+                        </div>
+
+                        <div class="review">
+                            
+                            <div class="review-content">
+                                <h3>★★★☆☆</h3>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipicing elit,sed doeiusmod tempor.</p>
+                                
+                            </div>
+                        </div>
+
+                        <div class="review">
+                            
+                            <div class="review-content">
+                                <h3>★★★★★</h3>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipicing elit,sed doeiusmod tempor.</p>
+                                
+                            </div>
+                        </div>
+
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+
+        <footer class="register-footer">
+            <a href="/"  class="active">Home</a>
+            <a href="/bookings">Bookings</a>
+            <a href="/register">Education</a>
+            <a href="/login">Contact</a>
+            <p>Riglet Zoo Adventures</p>
+            <p>By Ryan for T-Level</p>
+        </footer>
+
+        <script>
+            (function(d){
+                var s = d.createElement("script");
+                s.setAttribute("data-account", "YOUR_ACCOUNT_ID");
+                s.src = "https://cdn.userway.org/widget.js";
+                (d.body || d.head).appendChild(s);
+            })(document);
+        </script>
         
+    </body>
 
 
-    </header>
 
-    <!-- Introduction Section-->
-    <section>
-        <h2>Join the adventure!</h2>
-        <p>Its only just beggining.....</p>
-    </section>
-    
-    <!-- Content Section-->
-    <section>
-        <h3>Upcoming events and gallery!</h3>
-        <div id ="gallery">
-            <image></image>
-            <image></image>
-            <image></image>
-            <image></image>
-        </div>
-        <div id = "calender"></div>
-    </section>
-
-    <!-- Quick Actions Section-->
-    <section>
-        <h4>Quick Links</h4>
-        <ul id = "LinkBar">
-            <li><a href="bookings">Book Adventures</a></li>
-            <li><a href="register">Register</a></li>
-            <li><a href="login">Login</a></li>
-
-        </ul>
-    </section>
-
-    <footer>
-        <p>Developed for t level digital coursework.</p>
-    </footer>
-</body>
 </html>
+
+

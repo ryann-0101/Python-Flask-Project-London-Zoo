@@ -1,52 +1,100 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>R.Z.A - Register </title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <title>Riglet Zoo Adventure</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
 
-</head>
-<body class="register-page">
-    <nav>
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="bookings">Bookings</a></li>
-            <li><a href="#">Gallery</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="register">Register</a></li>
-            <li><a href="login">Login</a></li>
-        </ul>
-    </nav>
-    <div class="register-container">
-        <h1 class="title">Register Form</h1>
+    </head>
 
-      
+    <body>
+        <header>
+            <nav class="top-navbar"> 
+                <p id="name">Riglet Zoo Adventure</p>
+                <a href="/Login"  class="active">Login</a>
+                <a href="/contact">Contact</a>
+                <a href="/education">Education</a>
+                <a href="/#our-services">About Us</a>
+                <a href="/bookings">Book Tickets</a>
+                <a href="/">Home</a> 
+            </nav>
 
-        <form method="POST" action="/register">
-            <label>Username:</label>
-            <input type="text" name="username" required>
+            <h1 class="page-header">Join us today!</h1>
 
-            <label>Email:</label>
-            <input type="text" name="email" required>
+        </header>
 
-            <label>Password:</label>
-            <input type="text" name="password" required>
+        <main> 
+            <div id="register-form">
+                <form class="register" action="/register" method="POST">
 
-            <label>Age:</label>
-            <input type="text" name="age" required>
+                    <h1>Registration Form:</h1>
+                    
+                    <!--First Name Input-->
+                    <label for="fname">First Name</label>
+                    <input type="text" placeholder="John" id="fname" name="fname" required>
 
-            {% if error %}
-            <p class="error">{{ error }}</p>
-            {% endif %}
-    
-            {% if success %}
-            <p class="success">{{ success }}</p>
-            {% endif %}
+                    <!--Surname Input-->
+                    <label for="surname">Surname</label>
+                    <input type="text" placeholder="Smith" id="surname" name="surname" required>
+
+                    <!--Email Input-->
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="JaneSmith01@email.com" id="email" name="email" required>
+
+                    <!--Username Input-->
+                    <label for="username">Username</label>
+                    <input type="text" placeholder="John0101" id="username" name="username" required>
+
+                    <!--Password Input-->
+                    <label for="pword">Password</label>
+                    <input type="password" placeholder="*********" id="pword" name="pword" required>
+
+                    <!--Password Input 2-->
+                    <label for="pword2">Confirm Password</label>
+                    <input type="password" placeholder="*********" id="pword2" name="pword2" required>
+                    
+                    <!--Submit Button Code-->
+                    <button type="submit" id="submit-button">Complete Registration</button>
+
+                    
+                    <!--Register now link-->
+                    <a id="login-now" href="login">Already have an account? Login now!</a>
+
+
+                    <!--Error Messages-->
+                    {% if error %}
+                    <p class="error">{{ error }}</p>
+                    {% endif %}
             
-            <input type="submit" value="Submit">
-        </form>
-    </div>
-    <footer>
-        <p>Developed for t level digital coursework.</p>
-    </footer>
-</body>
+                    {% if success %}
+                    <p class="success">{{ success }}</p>
+                    {% endif %}
+                </form>
+            </div>
+        </main>
+
+        <footer class="register-footer">
+            <a href="/"  class="active">Home</a>
+            <a href="/login">Accessability</a>
+            <a href="/login">Bookings</a>
+            <a href="/register">Education</a>
+            <a href="/login">Contact</a>
+            <p>Riglet Zoo Adventures</p>
+            <p>By Ryan for T-Level</p>
+        </footer>
+        <script src="{{ url_for('static', filename='registration-validation.js') }}"></script>
+        <script>
+            (function(d){
+                var s = d.createElement("script");
+                s.setAttribute("data-account", "YOUR_ACCOUNT_ID");
+                s.src = "https://cdn.userway.org/widget.js";
+                (d.body || d.head).appendChild(s);
+            })(document);
+        </script>
+        
+    </bodY>
+
+
 </html>
+
+

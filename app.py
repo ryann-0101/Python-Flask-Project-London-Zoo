@@ -1,142 +1,198 @@
-from flask import Flask, request, render_template, session, redirect, flash 
+#module imports 
+from flask import Flask, request, render_template, session, redirect
 import sqlite3
-from datetime import datetime
+import hashlib
+import calendar
+from datetime import date, datetime
+from flask import flash
 
 app = Flask(__name__)
 app.secret_key = 'secret'
 
+#PWORD HASHING FUNCTION
+def hash_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+
+#Home Page
 @app.route('/')
 def home():
+    return render_template('index.html',) #Loads home page
 
-    success = request.args.get('login')
-    return render_template('index.html', success=success)
-
-    
-    
-@app.route('/bookings', methods=['GET', 'POST'])
-def bookings():
-    if request.method == 'POST':
-        email = request.form['email']
-        name = request.form['name']
-        booking_date_str = request.form['date']
-
-       
-        if '@' not in email or '.' not in email:
-            return render_template('bookings.html', error="Email must include @ and .")
-
-        
-        try:
-            partySize = int(request.form['size'])
-        except ValueError:
-            return render_template('bookings.html', error="Party size must be a number.")
-
-        if partySize < 1 or partySize > 9:
-            return render_template('bookings.html', error="Party size must be between 1 and 9.")
-
-        booking_date = datetime.strptime(booking_date_str, "%Y-%m-%d").date()
-        if booking_date < datetime.today().date():
-             return render_template('bookings.html', error="Bookind date must not be in the past.")
-
-        connection_obj = sqlite3.connect('databases/primary.db')
-        cursor = connection_obj.cursor()
-
-        cursor.execute("""CREATE TABLE IF NOT EXISTS BOOKINGS(
-            EMAIL TEXT,
-            NAME TEXT,
-            SIZE INTEGER,
-            DATE TEXT
-        )""")
-
-        cursor.execute(
-            "INSERT INTO BOOKINGS VALUES (?, ?, ?, ?)",
-            (email, name, partySize, booking_date_str)
-        )
-
-        connection_obj.commit()
-        connection_obj.close()
-
-        return render_template('bookings.html', success="Booking successful!")
-
-    return render_template('bookings.html')
-
+#Register Page
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
-        name = request.form['username']
+        #requesting details from html form
         email = request.form['email']
-        password = request.form['password']
-        age = request.form['age']
-        
-        if name.isdigit():
-            return render_template('register.html', error="Invalid Input - Name must not be a number!")
-        
+        firstName = request.form['fname']
+        surname = request.form['surname']
+        username = request.form['username']
+        plain_password = request.form['pword']
+        confirm_password = request.form['pword2']
+        password = hash_password(plain_password)
 
+
+    #REGISTRATION VALIDATION CHECKS
         if '@' not in email or '.' not in email:
-            return render_template('register.html', error="Invalid Input - Email must include @ and .domain.")
-        
-        if len(password) < 8:
-            return render_template('register.html', error="Invalid Input - Password must be longer than 8 characters long.")
-        
-        try:
-            int(age)
-        except ValueError:
-            if age < 18:
-                return render_template('register.html', error=f"Invalid input - Age must be a number over 18 - Your Input: {age}")
+            return render_template('register.html', error="Email must include @ and .")
 
-        print(f"User Logged in: {name}")
-        
+        if len(firstName) < 2 or len(surname) < 2:
+            return render_template('register.html', error="Invalid first name or surname!")
 
-        connection_obj = sqlite3.connect('databases/primary.db')
-        cursor = connection_obj.cursor()
+        if len(plain_password) < 8:
+            return render_template('register.html', error="Password does not meet length requirements - 8+ char.")
+
+        if not any(char.isdigit() for char in plain_password):
+            return render_template('register.html', error="Password does not meet complexity requirements - 1+ digit.")
+
+        if plain_password != confirm_password:
+            return render_template('register.html', error="Passwords do not match.")
         
+    #databaase cocnnection
+        connection_obj = sqlite3.connect('Databases/primary.db')
+        cursor = connection_obj.cursor() 
 
         cursor.execute("""CREATE TABLE IF NOT EXISTS USERS(
-            USERNAME VARCHAR(255), 
-            EMAIL VARCHAR(255), 
-            PASSWORD VARCHAR(255),
-            AGE INTEGER(2)
+            EMAIL TEXT,
+            FNAME TEXT,
+            USERNAME TEXT,
+            SURNAME TEXT,
+            PWORD TEXT,
+            POINTS INTEGER DEFAULT 0
         )""")
-        
 
-        cursor.execute("INSERT INTO USERS VALUES (?, ?, ?, ?)", (name, email, password, age))
-        
-        connection_obj.commit()
-        connection_obj.close()  
-        
-        return render_template('register.html', success = f"Registration Successful!")
-    
- 
-    return render_template('register.html')
+    #insert user info into user table
+        cursor.execute(
+            "INSERT INTO USERS VALUES (?, ?, ?, ?, ?, ?)",
+            (email, firstName, username, surname, password, 0)
+        )
 
+        connection_obj.commit() #save changes to db
+        connection_obj.close()
+        return redirect("/login")
+    return render_template('register.html',)
+
+
+#Login Page
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    if request.method == 'POST':
-        email = request.form['email']
-        password = request.form['password']
 
-        conn = sqlite3.connect('databases/primary.db')
-        cursor = conn.cursor()
+    if 'email'  in session:
+        return redirect('/dashboard')
+    if request.method == 'POST':
+        #get details from html form
+        email = request.form['email']
+        plain_password = request.form['pword']
+        password = hash_password(plain_password)
+
+        #open db connection
+        connection_obj = sqlite3.connect('Databases/primary.db')
+        cursor = connection_obj.cursor() 
 
         cursor.execute(
-            "SELECT * FROM USERS WHERE EMAIL = ? AND PASSWORD = ?",
+            "SELECT * FROM USERS WHERE EMAIL = ? AND PWORD = ?", #select users with matching details in database
             (email, password)
         )
 
         user = cursor.fetchone()
-        conn.close()
+
+        connection_obj.close()
 
         if user:
-            session['user'] = email
-            flash("Login successful!")
-            return redirect('/?login=success')
+            session['email'] = email #creates a session on login
+            return redirect('/dashboard') #if login valid redirect home
+
         else:
-            return render_template('login.html', error="Login failed")
+            return render_template(
+                'login.html',
+                error_message='Invalid email or password!' #give error for invalid login under form
+            )
+    return render_template('login.html',)
 
-    return render_template('login.html')
+@app.route('/dashboard')
+def dashboard():
+    if 'email' not in session:
+        return redirect('/login')
 
-@app.errorhandler(404)
-def page_not_found(e):
-    return render_template('404.html'), 404
+    connection_obj = sqlite3.connect('Databases/primary.db')
+    cursor = connection_obj.cursor()
 
-if __name__ == '__main__':
+    # GET USER DETAILS
+    cursor.execute(
+        "SELECT FNAME, POINTS FROM USERS WHERE EMAIL = ?",
+        (session['email'],)
+    )
+
+    user = cursor.fetchone()
+
+    # GET USER BOOKINGS
+    cursor.execute(
+        "SELECT * FROM BOOKINGS WHERE NAME = ?",
+        (session['email'],)
+    )
+
+    bookings = cursor.fetchall()
+
+    connection_obj.close()
+
+    return render_template(
+        'dash.html',
+        firstName=user[0],
+        points=user[1],
+        bookings=bookings
+    )
+
+#Bookings Page (calendar)
+@app.route('/bookings', methods=['GET', 'POST'])
+def bookings():
+    today = datetime.today() #FIXED - datetime is the class here, so no .date
+    weeks = calendar.monthcalendar(today.year, today.month)
+    month = calendar.month_name[today.month]
+
+    if request.method == 'POST':
+        name = request.form['name']
+        date = request.form['date']
+        time = request.form['time']
+        size = request.form['size']
+
+        # VALIDATION
+        if len(name) < 2:
+            return render_template('bookings.html', error="Invalid name!",
+                                   weeks=weeks, today=today, month=month)
+
+        # DATABASE
+        connection_obj = sqlite3.connect('Databases/primary.db')
+        cursor = connection_obj.cursor()
+
+        cursor.execute("""CREATE TABLE IF NOT EXISTS BOOKINGS(
+            NAME TEXT,
+            DATE TEXT,
+            TIME TEXT,
+            SIZE INTEGER
+        )""")
+
+        cursor.execute("INSERT INTO BOOKINGS VALUES (?, ?, ?,?)", (name, date, time, size))
+
+        connection_obj.commit()
+        connection_obj.close()
+        flash("Booking Success!","success")
+        
+    
+    return render_template('bookings.html', weeks=weeks, today=today, month=month)
+
+@app.route('/logout')
+def logout():
+    session.clear() #clears current session (Logs user out)
+    return redirect('/') #refirects home
+
+@app.route('/education')
+def education():
+    return render_template('education.html',)
+
+@app.route('/contact')
+def contact():
+    return render_template('contact.html',)
+
+#Function Runner 
+if __name__ == '__main__': 
     app.run(debug=True)

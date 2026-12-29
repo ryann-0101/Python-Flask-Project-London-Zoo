@@ -1,0 +1,95 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <title>Riglet Zoo Adventure</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='dash-styles.css') }}">
+    </head>
+
+    <body>
+        <header>
+            <nav class="top-navbar"> 
+                <p id="name">Riglet Zoo Adventure</p>
+                <a href="/Login" class="active">Login</a>
+                <a href="/contact">Contact</a>
+                <a href="/education">Education</a>
+                <a href="/#our-services">About Us</a>
+                <a href="/bookings">Book Tickets</a>
+                <a href="/" >Home</a> 
+            </nav>
+
+            
+        </header>
+
+        <main> 
+             <div class="hero">
+
+                <br id="spacer">
+
+            </div>
+
+            <div id="welcome-message">
+                <h1>Welcome Back.....</h1>
+                <h2>👤 {{ firstName }}</h2>
+                <h3>🪙 Your reward points: {{ points }}</h3>
+            </div>
+
+            <div id="dashboard-container">
+                <div id="bookings-container">
+                    <h2>My Bookings</h2>
+
+                    {% if bookings %}
+
+                        {% for booking in bookings %}
+
+                            <div class="booking">
+                                <p><strong>Booking</strong></p>
+                                <p>Date: {{ booking[1] }}</p>
+                                <p>Time: {{ booking[2] }}</p>
+                                <p>Party Size: {{ booking[3] }}</p>
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p>You currently have no bookings!</p>
+
+                    {% endif %}
+                </div>
+
+                <div id="quick-links">
+                    <h2>Quick Links</h2>
+                    <a href="/"><button>Home</button></a>
+                    <a href="/bookings"><button>Book Tickets</button></a>
+                    <a href="/logout"><button>Log Out</button></a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="register-footer">
+            <a href="/"  class="active">Home</a>
+            <a href="/login">Accessability</a>
+            <a href="/login">Bookings</a>
+            <a href="/register">Education</a>
+            <a href="/login">Contact</a>
+            <p>Riglet Zoo Adventures</p>
+            <p>By Ryan for T-Level</p>
+        </footer>
+        <script src="{{ url_for('static', filename='login-validation.js') }}"></script>
+        <script>
+            (function(d){
+                var s = d.createElement("script");
+                s.setAttribute("data-account", "YOUR_ACCOUNT_ID");
+                s.src = "https://cdn.userway.org/widget.js";
+                (d.body || d.head).appendChild(s);
+            })(document);
+        </script>
+        
+    </body>
+
+
+</html>
+
+
