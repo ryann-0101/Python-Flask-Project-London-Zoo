@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Secrets (never commit these)
+.env
+*.pem
+
+# Databases (local data, not source code)
+Databases/
+instance/
+*.db
+*.sqlite3
+
+# Logs and crash dumps
+*.log
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
